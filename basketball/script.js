@@ -127,14 +127,14 @@ const DEFAULT_PLAYERS = [
    Fotos de los jugadores
    Fotos con licencia libre de Wikimedia Commons.
    - thumb: versión ligera que se muestra en la casilla
-   - full:  versión en 4K que se abre al tocar la foto
+   - full:  versión grande que se abre al tocar la foto
    La licencia pide dar crédito al autor, por eso cada foto
    muestra su autor y licencia.
    ========================================================= */
 const PHOTOS = {
   "michael-jordan": {
-    thumb: "images/michael-jordan.jpg",
-    full: "images/michael-jordan-4k.jpg",
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Michael_Jordan_-_1984_%281%29.jpg/960px-Michael_Jordan_-_1984_%281%29.jpg",
+    full: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Michael_Jordan_-_1984_%281%29.jpg/3840px-Michael_Jordan_-_1984_%281%29.jpg",
     author: "Carmine Galasso (The Record)",
     license: "Dominio público",
     licenseUrl: "https://commons.wikimedia.org/wiki/File:Michael_Jordan_-_1984_(1).jpg",
@@ -142,8 +142,8 @@ const PHOTOS = {
     position: "50% 20%",
   },
   "lebron-james": {
-    thumb: "images/lebron-james.jpg",
-    full: "images/lebron-james-4k.jpg",
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/LeBron_James_%2832264991443%29_%28cropped%29.jpg/960px-LeBron_James_%2832264991443%29_%28cropped%29.jpg",
+    full: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/LeBron_James_%2832264991443%29_%28cropped%29.jpg/1920px-LeBron_James_%2832264991443%29_%28cropped%29.jpg",
     author: "Ian D'Andrea",
     license: "CC BY-SA 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
@@ -151,8 +151,8 @@ const PHOTOS = {
     position: "50% 20%",
   },
   "kobe-bryant": {
-    thumb: "images/kobe-bryant.jpg",
-    full: "images/kobe-bryant-4k.jpg",
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Kobe_Bryant_7144_adjusted.jpg/960px-Kobe_Bryant_7144_adjusted.jpg",
+    full: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Kobe_Bryant_7144_adjusted.jpg/1920px-Kobe_Bryant_7144_adjusted.jpg",
     author: "Sgt. Joseph A. Lee",
     license: "Dominio público",
     licenseUrl: "https://commons.wikimedia.org/wiki/File:Kobe_Bryant_7144_adjusted.jpg",
@@ -160,8 +160,8 @@ const PHOTOS = {
     position: "50% 20%",
   },
   "stephen-curry": {
-    thumb: "images/stephen-curry.jpg",
-    full: "images/stephen-curry-4k.jpg",
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Steph_Curry_%2851913995407%29.jpg/960px-Steph_Curry_%2851913995407%29.jpg",
+    full: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Steph_Curry_%2851913995407%29.jpg/3840px-Steph_Curry_%2851913995407%29.jpg",
     author: "Erik Drost",
     license: "CC BY 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by/2.0",
@@ -169,8 +169,8 @@ const PHOTOS = {
     position: "50% 20%",
   },
   "magic-johnson": {
-    thumb: "images/magic-johnson.jpg",
-    full: "images/magic-johnson-4k.jpg",
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Magic_Johnson_and_Sam_Bowie%2C_1985.jpg/960px-Magic_Johnson_and_Sam_Bowie%2C_1985.jpg",
+    full: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Magic_Johnson_and_Sam_Bowie%2C_1985.jpg/1920px-Magic_Johnson_and_Sam_Bowie%2C_1985.jpg",
     author: "Lori Shepler, Los Angeles Times",
     license: "CC BY 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by/4.0",
@@ -178,8 +178,8 @@ const PHOTOS = {
     position: "50% 25%",
   },
   "larry-bird": {
-    thumb: "images/larry-bird.jpg",
-    full: "images/larry-bird-4k.jpg",
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Larry_Bird_Lipofsky_%28high_quality%29.jpg/960px-Larry_Bird_Lipofsky_%28high_quality%29.jpg",
+    full: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Larry_Bird_Lipofsky_%28high_quality%29.jpg/1920px-Larry_Bird_Lipofsky_%28high_quality%29.jpg",
     author: "Steve Lipofsky (Basketballphoto.com)",
     license: "CC BY-SA 3.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
@@ -187,8 +187,8 @@ const PHOTOS = {
     position: "50% 25%",
   },
   "kareem-abdul-jabbar": {
-    thumb: "images/kareem-abdul-jabbar.jpg",
-    full: "images/kareem-abdul-jabbar-4k.jpg",
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Kareem-Abdul-Jabbar_Lipofsky_%28HQ%29.jpg/960px-Kareem-Abdul-Jabbar_Lipofsky_%28HQ%29.jpg",
+    full: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Kareem-Abdul-Jabbar_Lipofsky_%28HQ%29.jpg/1920px-Kareem-Abdul-Jabbar_Lipofsky_%28HQ%29.jpg",
     author: "Steve Lipofsky (Basketballphoto.com)",
     license: "CC BY 3.0",
     licenseUrl: "https://creativecommons.org/licenses/by/3.0",
@@ -196,8 +196,8 @@ const PHOTOS = {
     position: "50% 25%",
   },
   "tim-duncan": {
-    thumb: "images/tim-duncan.jpg",
-    full: "images/tim-duncan-4k.jpg",
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Tim_Duncan.jpg/960px-Tim_Duncan.jpg",
+    full: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Tim_Duncan.jpg/1280px-Tim_Duncan.jpg",
     author: "Keith Allison",
     license: "CC BY-SA 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
@@ -264,7 +264,7 @@ function creditNode(photo) {
 }
 
 /* =========================================================
-   Visor de fotos en 4K
+   Visor de fotos en grande
    ========================================================= */
 function openViewer(player) {
   const photo = PHOTOS[player.id];
