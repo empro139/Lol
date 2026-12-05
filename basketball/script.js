@@ -167,7 +167,7 @@ const TEAMS = [
     arena: "Crypto.com Arena",
     founded: 1947,
     titles: 17,
-    bio: "Nacieron en 1947 como Minneapolis Lakers, donde George Mikan ganó 5 títulos, y se mudaron a Los Ángeles en 1960. Por el equipo pasaron Jerry West, Wilt Chamberlain, el 'Showtime' de Magic Johnson y Kareem, el tridente de Shaquille O'Neal y Kobe Bryant, y LeBron James, que ganó el título de 2020.",
+    bio: "Nacieron en 1947 como Minneapolis Lakers, donde George Mikan ganó 5 títulos, y se mudaron a Los Ángeles en 1960. Por el equipo pasaron Jerry West, Wilt Chamberlain, el 'Showtime' de Magic Johnson y Kareem, la dupla de Shaquille O'Neal y Kobe Bryant, y LeBron James, que ganó el título de 2020.",
     trophies: [
       "17 campeonatos de la NBA",
       "Minneapolis: 1949, 1950, 1952, 1953, 1954",
