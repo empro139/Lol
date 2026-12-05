@@ -382,6 +382,15 @@ const PHOTOS = {
     source: "https://commons.wikimedia.org/wiki/File:Chicago_Bulls_and_Chicago_Blackhawks_Championship_Banners,_United_Center.jpg",
     position: "50% 40%",
   },
+  "san-antonio-spurs": {
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/AT%26T_Center_Spurs_Nuggets1.JPG/960px-AT%26T_Center_Spurs_Nuggets1.JPG",
+    full: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/AT%26T_Center_Spurs_Nuggets1.JPG/1920px-AT%26T_Center_Spurs_Nuggets1.JPG",
+    author: "Zereshk",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    source: "https://commons.wikimedia.org/wiki/File:AT%26T_Center_Spurs_Nuggets1.JPG",
+    position: "50% 50%",
+  },
 };
 
 /* =========================================================
