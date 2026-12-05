@@ -131,7 +131,80 @@ const DEFAULT_PLAYERS = [
    La licencia pide dar crédito al autor, por eso cada foto
    muestra su autor y licencia.
    ========================================================= */
-const PHOTOS = {};
+const PHOTOS = {
+  "michael-jordan": {
+    thumb: "images/michael-jordan.jpg",
+    full: "images/michael-jordan-4k.jpg",
+    author: "Carmine Galasso (The Record)",
+    license: "Dominio público",
+    licenseUrl: "https://commons.wikimedia.org/wiki/File:Michael_Jordan_-_1984_(1).jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Michael_Jordan_-_1984_(1).jpg",
+    position: "50% 20%",
+  },
+  "lebron-james": {
+    thumb: "images/lebron-james.jpg",
+    full: "images/lebron-james-4k.jpg",
+    author: "Ian D'Andrea",
+    license: "CC BY-SA 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    source: "https://commons.wikimedia.org/wiki/File:LeBron_James_(32264991443)_(cropped).jpg",
+    position: "50% 20%",
+  },
+  "kobe-bryant": {
+    thumb: "images/kobe-bryant.jpg",
+    full: "images/kobe-bryant-4k.jpg",
+    author: "Sgt. Joseph A. Lee",
+    license: "Dominio público",
+    licenseUrl: "https://commons.wikimedia.org/wiki/File:Kobe_Bryant_7144_adjusted.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Kobe_Bryant_7144_adjusted.jpg",
+    position: "50% 20%",
+  },
+  "stephen-curry": {
+    thumb: "images/stephen-curry.jpg",
+    full: "images/stephen-curry-4k.jpg",
+    author: "Erik Drost",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Steph_Curry_(51913995407).jpg",
+    position: "50% 20%",
+  },
+  "magic-johnson": {
+    thumb: "images/magic-johnson.jpg",
+    full: "images/magic-johnson-4k.jpg",
+    author: "Lori Shepler, Los Angeles Times",
+    license: "CC BY 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Magic_Johnson_and_Sam_Bowie,_1985.jpg",
+    position: "50% 25%",
+  },
+  "larry-bird": {
+    thumb: "images/larry-bird.jpg",
+    full: "images/larry-bird-4k.jpg",
+    author: "Steve Lipofsky (Basketballphoto.com)",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Larry_Bird_Lipofsky_(high_quality).jpg",
+    position: "50% 25%",
+  },
+  "kareem-abdul-jabbar": {
+    thumb: "images/kareem-abdul-jabbar.jpg",
+    full: "images/kareem-abdul-jabbar-4k.jpg",
+    author: "Steve Lipofsky (Basketballphoto.com)",
+    license: "CC BY 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Kareem-Abdul-Jabbar_Lipofsky_(HQ).jpg",
+    position: "50% 25%",
+  },
+  "tim-duncan": {
+    thumb: "images/tim-duncan.jpg",
+    full: "images/tim-duncan-4k.jpg",
+    author: "Keith Allison",
+    license: "CC BY-SA 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Tim_Duncan.jpg",
+    position: "50% 20%",
+  },
+};
 
 /* =========================================================
    Almacenamiento local (solo para jugadores añadidos)
@@ -269,6 +342,12 @@ function createCard(player) {
   card.querySelector(".card__initials").textContent = getInitials(player.name);
 
   if (photo) {
+    img.onerror = function () {
+      img.classList.add("hidden");
+      placeholder.classList.remove("hidden");
+      zoom.classList.add("hidden");
+      credit.classList.add("hidden");
+    };
     img.src = photo.thumb;
     img.alt = `Foto de ${player.name}`;
     img.style.objectPosition = photo.position || "50% 25%";
