@@ -124,10 +124,19 @@ const DEFAULT_PLAYERS = [
 ];
 
 /* =========================================================
-   Almacenamiento local
+   Fotos de los jugadores
+   Fotos con licencia libre de Wikimedia Commons.
+   - thumb: versión ligera que se muestra en la casilla
+   - full:  versión en 4K que se abre al tocar la foto
+   La licencia pide dar crédito al autor, por eso cada foto
+   muestra su autor y licencia.
+   ========================================================= */
+const PHOTOS = {};
+
+/* =========================================================
+   Almacenamiento local (solo para jugadores añadidos)
    ========================================================= */
 const STORAGE_KEYS = {
-  images: "hoopsdata.images",
   customPlayers: "hoopsdata.customPlayers"
 };
 
@@ -151,136 +160,9 @@ function saveJSON(key, value) {
 }
 
 /* =========================================================
-   Almacén de imágenes (IndexedDB)
-   Las imágenes se guardan automáticamente en IndexedDB, que
-   tiene mucho más espacio que localStorage. Si el navegador
-   no lo soporta, se usa localStorage como respaldo.
-   ========================================================= */
-const imageStore = (() => {
-  const DB_NAME = "hoopsdata";
-  const STORE = "images";
-  let dbPromise = null;
-
-  function openDB() {
-    if (!("indexedDB" in window)) return Promise.reject(new Error("IndexedDB no disponible"));
-    if (!dbPromise) {
-      dbPromise = new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, 1);
-        request.onupgradeneeded = () => request.result.createObjectStore(STORE);
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-      }).catch((error) => {
-        dbPromise = null;
-        throw error;
-      });
-    }
-    return dbPromise;
-  }
-
-  async function run(mode, action) {
-    const db = await openDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE, mode);
-      const result = action(tx.objectStore(STORE));
-      tx.oncomplete = () => resolve(result && "result" in result ? result.result : undefined);
-      tx.onerror = () => reject(tx.error);
-      tx.onabort = () => reject(tx.error || new Error("Operación cancelada"));
-    });
-  }
-
-  // Respaldo con localStorage
-  const fallback = {
-    getAll: async () => loadJSON(STORAGE_KEYS.images, {}),
-    put: async (id, dataUrl) => {
-      const all = loadJSON(STORAGE_KEYS.images, {});
-      all[id] = dataUrl;
-      localStorage.setItem(STORAGE_KEYS.images, JSON.stringify(all));
-    },
-    delete: async (id) => {
-      const all = loadJSON(STORAGE_KEYS.images, {});
-      delete all[id];
-      localStorage.setItem(STORAGE_KEYS.images, JSON.stringify(all));
-    }
-  };
-
-  let useFallback = false;
-
-  return {
-    async getAll() {
-      try {
-        const db = await openDB();
-        const images = await new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE, "readonly");
-          const store = tx.objectStore(STORE);
-          const out = {};
-          const cursorRequest = store.openCursor();
-          cursorRequest.onsuccess = () => {
-            const cursor = cursorRequest.result;
-            if (cursor) {
-              out[cursor.key] = cursor.value;
-              cursor.continue();
-            }
-          };
-          tx.oncomplete = () => resolve(out);
-          tx.onerror = () => reject(tx.error);
-        });
-
-        // Migra las imágenes guardadas por la versión anterior (localStorage)
-        const legacy = loadJSON(STORAGE_KEYS.images, null);
-        if (legacy && typeof legacy === "object") {
-          for (const [id, dataUrl] of Object.entries(legacy)) {
-            if (!(id in images)) {
-              await run("readwrite", (store) => store.put(dataUrl, id));
-              images[id] = dataUrl;
-            }
-          }
-          localStorage.removeItem(STORAGE_KEYS.images);
-        }
-        return images;
-      } catch {
-        useFallback = true;
-        return fallback.getAll();
-      }
-    },
-    put(id, dataUrl) {
-      return useFallback ? fallback.put(id, dataUrl) : run("readwrite", (s) => s.put(dataUrl, id));
-    },
-    delete(id) {
-      return useFallback ? fallback.delete(id) : run("readwrite", (s) => s.delete(id));
-    }
-  };
-})();
-
-/** Pide al navegador que no borre los datos guardados de la página. */
-async function requestPersistentStorage() {
-  try {
-    if (navigator.storage && navigator.storage.persist) {
-      const persisted = await navigator.storage.persisted();
-      if (!persisted) await navigator.storage.persist();
-    }
-  } catch {
-    /* Algunos navegadores no lo soportan; no es crítico. */
-  }
-}
-
-/* =========================================================
-   Avisos (toast)
-   ========================================================= */
-let toastTimer = null;
-
-function showToast(message, type = "success") {
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.className = `toast toast--${type} is-visible`;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
-}
-
-/* =========================================================
    Estado de la aplicación
    ========================================================= */
 const state = {
-  images: {},
   customPlayers: loadJSON(STORAGE_KEYS.customPlayers, []),
   search: "",
   sort: "default"
@@ -302,6 +184,9 @@ const dialog = document.getElementById("playerDialog");
 const form = document.getElementById("playerForm");
 const openFormBtn = document.getElementById("openFormBtn");
 const cancelFormBtn = document.getElementById("cancelFormBtn");
+const viewer = document.getElementById("photoViewer");
+const viewerImg = document.getElementById("viewerImg");
+const viewerCaption = document.getElementById("viewerCaption");
 
 /* =========================================================
    Utilidades
@@ -328,74 +213,44 @@ function normalize(text) {
   return text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 
-/** Reduce la imagen para que quepa en localStorage. */
-function resizeImage(file, maxSize = 800) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error("No se pudo leer el archivo"));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error("Archivo de imagen no válido"));
-      img.onload = () => {
-        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL("image/jpeg", 0.85));
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
+function creditNode(photo) {
+  const wrap = document.createElement("span");
+  wrap.append("Foto: ");
+  const author = document.createElement("a");
+  author.href = photo.source;
+  author.target = "_blank";
+  author.rel = "noopener";
+  author.textContent = photo.author;
+  const license = document.createElement("a");
+  license.href = photo.licenseUrl;
+  license.target = "_blank";
+  license.rel = "noopener";
+  license.textContent = photo.license;
+  wrap.append(author, " · ", license);
+  return wrap;
 }
 
 /* =========================================================
-   Gestión de imágenes
+   Visor de fotos en 4K
    ========================================================= */
-async function setPlayerImage(playerId, file) {
-  if (!file || !file.type.startsWith("image/")) {
-    alert("Selecciona un archivo de imagen válido.");
-    return;
-  }
-  let dataUrl;
-  try {
-    dataUrl = await resizeImage(file);
-  } catch (error) {
-    alert(error.message);
-    return;
-  }
-
-  // Se muestra al instante y se guarda automáticamente
-  const previous = state.images[playerId];
-  state.images[playerId] = dataUrl;
-  render();
-
-  try {
-    await imageStore.put(playerId, dataUrl);
-    showToast("Imagen guardada");
-  } catch {
-    if (previous) state.images[playerId] = previous;
-    else delete state.images[playerId];
-    render();
-    showToast("No se pudo guardar la imagen. El almacenamiento puede estar lleno.", "error");
-  }
+function openViewer(player) {
+  const photo = PHOTOS[player.id];
+  if (!photo) return;
+  viewerImg.src = photo.full;
+  viewerImg.alt = `Foto de ${player.name}`;
+  viewerCaption.replaceChildren(
+    Object.assign(document.createElement("strong"), { textContent: player.name }),
+    " ",
+    creditNode(photo)
+  );
+  viewer.showModal();
 }
 
-async function removePlayerImage(playerId) {
-  const previous = state.images[playerId];
-  delete state.images[playerId];
-  render();
-
-  try {
-    await imageStore.delete(playerId);
-    showToast("Imagen eliminada");
-  } catch {
-    state.images[playerId] = previous;
-    render();
-    showToast("No se pudo eliminar la imagen.", "error");
-  }
-}
+viewer.addEventListener("click", (event) => {
+  // Cierra al tocar fuera de la foto
+  if (event.target === viewer || event.target.closest(".viewer__close")) viewer.close();
+});
+viewer.addEventListener("close", () => viewerImg.removeAttribute("src"));
 
 /* =========================================================
    Creación de casillas
@@ -405,39 +260,26 @@ function createCard(player) {
   card.dataset.id = player.id;
 
   // Imagen
-  const imageBox = card.querySelector(".card__image");
   const img = card.querySelector(".card__img");
   const placeholder = card.querySelector(".card__placeholder");
-  const fileInput = card.querySelector(".card__file");
-  const removeImgBtn = card.querySelector(".card__remove-img");
-  const imageSrc = state.images[player.id];
+  const zoom = card.querySelector(".card__zoom");
+  const credit = card.querySelector(".card__credit");
+  const photo = PHOTOS[player.id];
 
   card.querySelector(".card__initials").textContent = getInitials(player.name);
 
-  if (imageSrc) {
-    img.src = imageSrc;
+  if (photo) {
+    img.src = photo.thumb;
     img.alt = `Foto de ${player.name}`;
+    img.style.objectPosition = photo.position || "50% 25%";
     img.classList.remove("hidden");
     placeholder.classList.add("hidden");
-    removeImgBtn.classList.remove("hidden");
+    zoom.classList.remove("hidden");
+    zoom.setAttribute("aria-label", `Ver foto de ${player.name} en 4K`);
+    zoom.addEventListener("click", () => openViewer(player));
+    credit.replaceChildren(creditNode(photo));
+    credit.classList.remove("hidden");
   }
-
-  fileInput.addEventListener("change", () => {
-    setPlayerImage(player.id, fileInput.files[0]);
-  });
-  removeImgBtn.addEventListener("click", () => removePlayerImage(player.id));
-
-  // Arrastrar y soltar imagen sobre la casilla
-  imageBox.addEventListener("dragover", (event) => {
-    event.preventDefault();
-    imageBox.classList.add("is-dragover");
-  });
-  imageBox.addEventListener("dragleave", () => imageBox.classList.remove("is-dragover"));
-  imageBox.addEventListener("drop", (event) => {
-    event.preventDefault();
-    imageBox.classList.remove("is-dragover");
-    setPlayerImage(player.id, event.dataTransfer.files[0]);
-  });
 
   // Texto
   card.querySelector(".card__name").textContent = player.name;
@@ -496,15 +338,12 @@ function getVisiblePlayers() {
 
 function updateStats() {
   const all = getAllPlayers();
-  const ids = new Set(all.map((p) => p.id));
   document.getElementById("statPlayers").textContent = all.length;
   document.getElementById("statTrophies").textContent = all.reduce(
     (sum, p) => sum + p.trophies.length,
     0
   );
-  document.getElementById("statImages").textContent = Object.keys(state.images).filter((id) =>
-    ids.has(id)
-  ).length;
+  document.getElementById("statPhotos").textContent = all.filter((p) => PHOTOS[p.id]).length;
 }
 
 function render() {
@@ -542,9 +381,7 @@ function addPlayer(data) {
 function deletePlayer(id, name) {
   if (!confirm(`¿Eliminar a ${name}?`)) return;
   state.customPlayers = state.customPlayers.filter((p) => p.id !== id);
-  delete state.images[id];
   saveJSON(STORAGE_KEYS.customPlayers, state.customPlayers);
-  imageStore.delete(id).catch(() => {});
   render();
 }
 
@@ -589,14 +426,4 @@ form.addEventListener("submit", (event) => {
   dialog.close();
 });
 
-/* =========================================================
-   Inicio: carga las imágenes guardadas
-   ========================================================= */
-async function init() {
-  render();
-  state.images = await imageStore.getAll();
-  render();
-  requestPersistentStorage();
-}
-
-init();
+render();
