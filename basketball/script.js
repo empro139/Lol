@@ -375,7 +375,6 @@ function updateStats() {
     (sum, p) => sum + p.trophies.length,
     0
   );
-  document.getElementById("statPhotos").textContent = all.filter((p) => PHOTOS[p.id]).length;
 }
 
 function render() {
