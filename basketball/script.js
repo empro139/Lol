@@ -124,6 +124,148 @@ const DEFAULT_PLAYERS = [
 ];
 
 /* =========================================================
+   Datos de los equipos
+   Los 5 equipos con más historia y campeonatos de la NBA.
+   La plantilla es la de la temporada 2025-26 y puede cambiar
+   con traspasos y fichajes.
+   ========================================================= */
+const TEAMS = [
+  {
+    id: "boston-celtics",
+    code: "BOS",
+    colors: ["#007A33", "#BA9653"],
+    name: "Boston Celtics",
+    city: "Boston, Massachusetts",
+    conference: "Conferencia Este",
+    arena: "TD Garden",
+    founded: 1946,
+    titles: 18,
+    bio: "Fundados en 1946, son el equipo con más campeonatos de la historia de la NBA. Con Bill Russell ganaron 11 títulos en 13 temporadas, incluidos 8 seguidos. Volvieron a dominar en los 80 con Larry Bird, ganaron en 2008 con Pierce, Garnett y Allen, y en 2024 Tatum y Brown les dieron el título número 18.",
+    trophies: [
+      "18 campeonatos de la NBA (récord)",
+      "Títulos: 1957, 1959-1966, 1968, 1969",
+      "Títulos: 1974, 1976, 1981, 1984, 1986",
+      "Títulos: 2008, 2024",
+      "8 campeonatos seguidos (1959-1966), récord de la NBA"
+    ],
+    roster: [
+      { name: "Jayson Tatum", position: "Alero" },
+      { name: "Jaylen Brown", position: "Escolta" },
+      { name: "Derrick White", position: "Escolta" },
+      { name: "Payton Pritchard", position: "Base" },
+      { name: "Sam Hauser", position: "Alero" },
+      { name: "Neemias Queta", position: "Pívot" }
+    ]
+  },
+  {
+    id: "los-angeles-lakers",
+    code: "LAL",
+    colors: ["#552583", "#FDB927"],
+    name: "Los Angeles Lakers",
+    city: "Los Ángeles, California",
+    conference: "Conferencia Oeste",
+    arena: "Crypto.com Arena",
+    founded: 1947,
+    titles: 17,
+    bio: "Nacieron en 1947 como Minneapolis Lakers, donde George Mikan ganó 5 títulos, y se mudaron a Los Ángeles en 1960. Por el equipo pasaron Jerry West, Wilt Chamberlain, el 'Showtime' de Magic Johnson y Kareem, el tridente de Shaquille O'Neal y Kobe Bryant, y LeBron James, que ganó el título de 2020.",
+    trophies: [
+      "17 campeonatos de la NBA",
+      "Minneapolis: 1949, 1950, 1952, 1953, 1954",
+      "Los Ángeles: 1972, 1980, 1982, 1985, 1987, 1988",
+      "Los Ángeles: 2000, 2001, 2002, 2009, 2010, 2020",
+      "Racha récord de 33 victorias seguidas (1971-72)",
+      "Copa NBA (2023)"
+    ],
+    roster: [
+      { name: "LeBron James", position: "Alero" },
+      { name: "Luka Dončić", position: "Base" },
+      { name: "Austin Reaves", position: "Escolta" },
+      { name: "Deandre Ayton", position: "Pívot" },
+      { name: "Rui Hachimura", position: "Ala-pívot" },
+      { name: "Marcus Smart", position: "Base" }
+    ]
+  },
+  {
+    id: "golden-state-warriors",
+    code: "GSW",
+    colors: ["#1D428A", "#FFC72C"],
+    name: "Golden State Warriors",
+    city: "San Francisco, California",
+    conference: "Conferencia Oeste",
+    arena: "Chase Center",
+    founded: 1946,
+    titles: 7,
+    bio: "Fundados en 1946 como Philadelphia Warriors, ganaron el primer campeonato de la historia de la liga y con ellos Wilt Chamberlain anotó 100 puntos en un partido. Ya en California, Stephen Curry, Klay Thompson y Draymond Green cambiaron el baloncesto con el tiro de tres y ganaron 4 títulos entre 2015 y 2022.",
+    trophies: [
+      "7 campeonatos de la NBA",
+      "Filadelfia: 1947, 1956",
+      "Golden State: 1975, 2015, 2017, 2018, 2022",
+      "Mejor balance de la historia: 73-9 (2015-16)"
+    ],
+    roster: [
+      { name: "Stephen Curry", position: "Base" },
+      { name: "Jimmy Butler", position: "Alero" },
+      { name: "Draymond Green", position: "Ala-pívot" },
+      { name: "Brandin Podziemski", position: "Escolta" },
+      { name: "Moses Moody", position: "Escolta" },
+      { name: "Al Horford", position: "Pívot" }
+    ]
+  },
+  {
+    id: "chicago-bulls",
+    code: "CHI",
+    colors: ["#CE1141", "#000000"],
+    name: "Chicago Bulls",
+    city: "Chicago, Illinois",
+    conference: "Conferencia Este",
+    arena: "United Center",
+    founded: 1966,
+    titles: 6,
+    bio: "Fundados en 1966, vivieron su época dorada en los 90 con Michael Jordan, Scottie Pippen y el entrenador Phil Jackson, ganando dos tripletes de campeonatos. En 1995-96, ya con Dennis Rodman, lograron 72 victorias. Nunca han perdido unas Finales de la NBA y en 2011 Derrick Rose fue el MVP más joven de la historia.",
+    trophies: [
+      "6 campeonatos de la NBA",
+      "Primer triplete: 1991, 1992, 1993",
+      "Segundo triplete: 1996, 1997, 1998",
+      "Ganaron las 6 Finales que jugaron",
+      "Temporada de 72 victorias y 10 derrotas (1995-96)"
+    ],
+    roster: [
+      { name: "Josh Giddey", position: "Base" },
+      { name: "Matas Buzelis", position: "Alero" },
+      { name: "Patrick Williams", position: "Ala-pívot" },
+      { name: "Tre Jones", position: "Base" },
+      { name: "Jalen Smith", position: "Pívot" }
+    ]
+  },
+  {
+    id: "san-antonio-spurs",
+    code: "SAS",
+    colors: ["#000000", "#C4CED4"],
+    name: "San Antonio Spurs",
+    city: "San Antonio, Texas",
+    conference: "Conferencia Oeste",
+    arena: "Frost Bank Center",
+    founded: 1967,
+    titles: 5,
+    bio: "Empezaron en 1967 en la liga ABA y entraron a la NBA en 1976. Con el entrenador Gregg Popovich y Tim Duncan, junto a David Robinson, Tony Parker y Manu Ginóbili, ganaron 5 campeonatos y fueron a playoffs 22 años seguidos. Hoy construyen una nueva era alrededor de Victor Wembanyama.",
+    trophies: [
+      "5 campeonatos de la NBA",
+      "Títulos: 1999, 2003, 2005, 2007, 2014",
+      "22 temporadas seguidas en playoffs (1998-2019)",
+      "Novatos del Año: Wembanyama (2024) y Castle (2025)"
+    ],
+    roster: [
+      { name: "Victor Wembanyama", position: "Pívot" },
+      { name: "De'Aaron Fox", position: "Base" },
+      { name: "Stephon Castle", position: "Escolta" },
+      { name: "Dylan Harper", position: "Base" },
+      { name: "Devin Vassell", position: "Escolta" },
+      { name: "Harrison Barnes", position: "Alero" }
+    ]
+  }
+];
+
+/* =========================================================
    Fotos de los jugadores
    Fotos con licencia libre de Wikimedia Commons.
    - thumb: versión ligera que se muestra en la casilla
@@ -210,12 +352,19 @@ const PHOTOS = {
    Estado de la aplicación
    ========================================================= */
 const state = {
+  view: "jugadores", // "jugadores" o "equipos"
   search: "",
   sort: "default"
 };
 
-function getAllPlayers() {
-  return [...DEFAULT_PLAYERS];
+// Devuelve los jugadores o los equipos según la pestaña abierta
+function getAllItems() {
+  return state.view === "equipos" ? [...TEAMS] : [...DEFAULT_PLAYERS];
+}
+
+// Puntuación para ordenar por "más trofeos"
+function trophyScore(item) {
+  return item.titles !== undefined ? item.titles : item.trophies.length;
 }
 
 /* =========================================================
@@ -226,6 +375,7 @@ const template = document.getElementById("playerCardTemplate");
 const emptyMessage = document.getElementById("emptyMessage");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
+const tabs = document.querySelectorAll(".tab");
 const viewer = document.getElementById("photoViewer");
 const viewerImg = document.getElementById("viewerImg");
 const viewerCaption = document.getElementById("viewerCaption");
@@ -299,7 +449,15 @@ function createCard(player) {
   const credit = card.querySelector(".card__credit");
   const photo = PHOTOS[player.id];
 
-  card.querySelector(".card__initials").textContent = getInitials(player.name);
+  const initials = card.querySelector(".card__initials");
+  initials.textContent = player.code || getInitials(player.name);
+  if (player.colors) {
+    // Escudo con los colores del equipo cuando no hay foto
+    placeholder.style.background = `linear-gradient(135deg, ${player.colors[0]}, #14161b)`;
+    initials.style.background = player.colors[1];
+    initials.style.color = player.colors[0];
+    initials.classList.add("card__initials--team");
+  }
 
   if (photo) {
     img.onerror = function () {
@@ -322,14 +480,35 @@ function createCard(player) {
 
   // Texto
   card.querySelector(".card__name").textContent = player.name;
-  card.querySelector(".card__meta").textContent = [player.position, player.team]
-    .filter(Boolean)
-    .join(" · ");
+  const isTeam = Boolean(player.roster);
+  const meta = isTeam
+    ? [player.city, player.conference, player.arena]
+    : [player.position, player.team];
+  card.querySelector(".card__meta").textContent = meta.filter(Boolean).join(" · ");
   card.querySelector(".card__bio").textContent = player.bio;
+
+  // Plantilla actual (solo equipos)
+  if (isTeam) {
+    const rosterSection = card.querySelector(".card__roster-section");
+    const rosterList = card.querySelector(".card__roster");
+    rosterSection.classList.remove("hidden");
+    player.roster.forEach((member) => {
+      const li = document.createElement("li");
+      const name = document.createElement("span");
+      name.className = "card__roster-name";
+      name.textContent = member.name;
+      const pos = document.createElement("span");
+      pos.className = "card__roster-pos";
+      pos.textContent = member.position;
+      li.append(name, pos);
+      rosterList.appendChild(li);
+    });
+  }
 
   // Trofeos
   const list = card.querySelector(".card__trophies");
-  card.querySelector(".card__count").textContent = player.trophies.length;
+  card.querySelector(".card__trophies-title").textContent = isTeam ? "Campeonatos" : "Trofeos";
+  card.querySelector(".card__count").textContent = trophyScore(player);
   if (player.trophies.length === 0) {
     const li = document.createElement("li");
     li.className = "is-empty";
@@ -351,30 +530,39 @@ function createCard(player) {
    ========================================================= */
 function getVisiblePlayers() {
   const query = normalize(state.search.trim());
-  let players = getAllPlayers();
+  let players = getAllItems();
 
   if (query) {
-    players = players.filter((p) =>
-      normalize(`${p.name} ${p.team} ${p.position}`).includes(query)
-    );
+    players = players.filter((p) => {
+      const roster = p.roster ? p.roster.map((m) => m.name).join(" ") : "";
+      const text = [p.name, p.team, p.position, p.city, p.conference, p.arena, roster]
+        .filter(Boolean)
+        .join(" ");
+      return normalize(text).includes(query);
+    });
   }
 
   if (state.sort === "name") {
     players.sort((a, b) => a.name.localeCompare(b.name, "es"));
   } else if (state.sort === "trophies") {
-    players.sort((a, b) => b.trophies.length - a.trophies.length);
+    players.sort((a, b) => trophyScore(b) - trophyScore(a));
   }
 
   return players;
 }
 
 function updateStats() {
-  const all = getAllPlayers();
+  const all = getAllItems();
+  const isTeams = state.view === "equipos";
   document.getElementById("statPlayers").textContent = all.length;
+  document.getElementById("statPlayersLabel").textContent = isTeams ? "Equipos" : "Jugadores";
   document.getElementById("statTrophies").textContent = all.reduce(
-    (sum, p) => sum + p.trophies.length,
+    (sum, p) => sum + trophyScore(p),
     0
   );
+  document.getElementById("statTrophiesLabel").textContent = isTeams
+    ? "Campeonatos NBA"
+    : "Trofeos listados";
 }
 
 function render() {
@@ -382,6 +570,8 @@ function render() {
   const fragment = document.createDocumentFragment();
   players.forEach((player) => fragment.appendChild(createCard(player)));
   grid.replaceChildren(fragment);
+  emptyMessage.textContent =
+    state.view === "equipos" ? "No se encontraron equipos." : "No se encontraron jugadores.";
   emptyMessage.classList.toggle("hidden", players.length > 0);
   updateStats();
 }
@@ -399,4 +589,37 @@ sortSelect.addEventListener("change", () => {
   render();
 });
 
-render();
+/* =========================================================
+   Pestañas: mejores jugadores / equipos
+   Cada pestaña tiene su propio enlace (#jugadores y #equipos)
+   ========================================================= */
+function setView(view) {
+  state.view = view === "equipos" ? "equipos" : "jugadores";
+  state.search = "";
+  searchInput.value = "";
+  searchInput.placeholder =
+    state.view === "equipos"
+      ? "Buscar equipo, ciudad o jugador..."
+      : "Buscar jugador, equipo o posición...";
+  tabs.forEach((tab) => {
+    const active = tab.dataset.view === state.view;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-selected", active);
+  });
+  render();
+}
+
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    try {
+      history.replaceState(null, "", `#${tab.dataset.view}`);
+    } catch {
+      // Algunos editores en línea no dejan cambiar la dirección
+    }
+    setView(tab.dataset.view);
+  });
+});
+
+window.addEventListener("hashchange", () => setView(location.hash.slice(1)));
+
+setView(location.hash.slice(1));

@@ -86,6 +86,38 @@ body {
   letter-spacing: 1px;
 }
 
+/* ---------- Pestañas ---------- */
+.tabs {
+  display: inline-flex;
+  gap: 0.4rem;
+  margin-top: 2rem;
+  padding: 0.35rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab.is-active {
+  background: var(--accent);
+  color: #1a1206;
+}
+
 /* ---------- Contenedor y barra ---------- */
 .container {
   max-width: 1280px;
@@ -225,6 +257,13 @@ body {
   place-items: center;
 }
 
+.card__initials--team {
+  width: 96px;
+  height: 96px;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
 /* Botón invisible sobre la foto que abre el visor en 4K */
 .card__zoom {
   position: absolute;
@@ -267,6 +306,29 @@ body {
 
 .card__credit a:hover {
   color: var(--text);
+}
+
+/* Plantilla de los equipos */
+.card__roster {
+  list-style: none;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.card__roster li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+}
+
+.card__roster-pos {
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 /* Cuerpo de la casilla */
