@@ -354,7 +354,7 @@ function createCard(player) {
     img.classList.remove("hidden");
     placeholder.classList.add("hidden");
     zoom.classList.remove("hidden");
-    zoom.setAttribute("aria-label", `Ver foto de ${player.name} en 4K`);
+    zoom.setAttribute("aria-label", `Ver foto de ${player.name} en HD`);
     zoom.addEventListener("click", () => openViewer(player));
     credit.replaceChildren(creditNode(photo));
     credit.classList.remove("hidden");
