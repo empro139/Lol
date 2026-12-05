@@ -207,42 +207,15 @@ const PHOTOS = {
 };
 
 /* =========================================================
-   Almacenamiento local (solo para jugadores añadidos)
-   ========================================================= */
-const STORAGE_KEYS = {
-  customPlayers: "hoopsdata.customPlayers"
-};
-
-function loadJSON(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function saveJSON(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch {
-    alert("No se pudo guardar: el almacenamiento del navegador está lleno.");
-    return false;
-  }
-}
-
-/* =========================================================
    Estado de la aplicación
    ========================================================= */
 const state = {
-  customPlayers: loadJSON(STORAGE_KEYS.customPlayers, []),
   search: "",
   sort: "default"
 };
 
 function getAllPlayers() {
-  return [...DEFAULT_PLAYERS, ...state.customPlayers];
+  return [...DEFAULT_PLAYERS];
 }
 
 /* =========================================================
@@ -253,10 +226,6 @@ const template = document.getElementById("playerCardTemplate");
 const emptyMessage = document.getElementById("emptyMessage");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
-const dialog = document.getElementById("playerDialog");
-const form = document.getElementById("playerForm");
-const openFormBtn = document.getElementById("openFormBtn");
-const cancelFormBtn = document.getElementById("cancelFormBtn");
 const viewer = document.getElementById("photoViewer");
 const viewerImg = document.getElementById("viewerImg");
 const viewerCaption = document.getElementById("viewerCaption");
@@ -271,15 +240,6 @@ function getInitials(name) {
     .slice(0, 2)
     .map((part) => part[0].toUpperCase())
     .join("");
-}
-
-function slugify(text) {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
 }
 
 function normalize(text) {
@@ -383,13 +343,6 @@ function createCard(player) {
     });
   }
 
-  // Los jugadores añadidos por el usuario se pueden eliminar
-  if (player.custom) {
-    const deleteBtn = card.querySelector(".card__delete");
-    deleteBtn.classList.remove("hidden");
-    deleteBtn.addEventListener("click", () => deletePlayer(player.id, player.name));
-  }
-
   return card;
 }
 
@@ -435,36 +388,6 @@ function render() {
 }
 
 /* =========================================================
-   Añadir / eliminar jugadores
-   ========================================================= */
-function addPlayer(data) {
-  let id = slugify(data.name) || "jugador";
-  const existing = new Set(getAllPlayers().map((p) => p.id));
-  let suffix = 2;
-  const base = id;
-  while (existing.has(id)) id = `${base}-${suffix++}`;
-
-  state.customPlayers.push({
-    id,
-    name: data.name,
-    position: data.position,
-    team: data.team,
-    bio: data.bio,
-    trophies: data.trophies,
-    custom: true
-  });
-  saveJSON(STORAGE_KEYS.customPlayers, state.customPlayers);
-  render();
-}
-
-function deletePlayer(id, name) {
-  if (!confirm(`¿Eliminar a ${name}?`)) return;
-  state.customPlayers = state.customPlayers.filter((p) => p.id !== id);
-  saveJSON(STORAGE_KEYS.customPlayers, state.customPlayers);
-  render();
-}
-
-/* =========================================================
    Eventos
    ========================================================= */
 searchInput.addEventListener("input", () => {
@@ -475,34 +398,6 @@ searchInput.addEventListener("input", () => {
 sortSelect.addEventListener("change", () => {
   state.sort = sortSelect.value;
   render();
-});
-
-openFormBtn.addEventListener("click", () => {
-  form.reset();
-  dialog.showModal();
-});
-
-cancelFormBtn.addEventListener("click", () => dialog.close());
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const data = new FormData(form);
-  const name = data.get("name").trim();
-  const bio = data.get("bio").trim();
-  if (!name || !bio) return;
-
-  addPlayer({
-    name,
-    position: data.get("position").trim(),
-    team: data.get("team").trim(),
-    bio,
-    trophies: data
-      .get("trophies")
-      .split("\n")
-      .map((t) => t.trim())
-      .filter(Boolean)
-  });
-  dialog.close();
 });
 
 render();

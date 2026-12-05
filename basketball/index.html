@@ -45,43 +45,12 @@
         <option value="name">Nombre (A-Z)</option>
         <option value="trophies">Más trofeos</option>
       </select>
-      <button id="openFormBtn" class="btn btn--primary">+ Añadir jugador</button>
     </section>
 
     <!-- Rejilla de casillas de jugadores -->
     <section id="playersGrid" class="grid" aria-live="polite"></section>
     <p id="emptyMessage" class="empty hidden">No se encontraron jugadores.</p>
   </main>
-
-  <!-- Formulario para añadir jugador -->
-  <dialog id="playerDialog" class="dialog">
-    <form id="playerForm" class="form" method="dialog">
-      <h2>Nuevo jugador</h2>
-
-      <label>Nombre
-        <input type="text" name="name" required maxlength="60" />
-      </label>
-      <div class="form__row">
-        <label>Posición
-          <input type="text" name="position" maxlength="40" placeholder="Base, Escolta..." />
-        </label>
-        <label>Equipo(s)
-          <input type="text" name="team" maxlength="60" />
-        </label>
-      </div>
-      <label>Mini biografía
-        <textarea name="bio" rows="4" required maxlength="600"></textarea>
-      </label>
-      <label>Trofeos (uno por línea)
-        <textarea name="trophies" rows="4" placeholder="Campeón NBA (2020)&#10;MVP de la temporada"></textarea>
-      </label>
-
-      <div class="form__actions">
-        <button type="button" id="cancelFormBtn" class="btn">Cancelar</button>
-        <button type="submit" class="btn btn--primary">Guardar</button>
-      </div>
-    </form>
-  </dialog>
 
   <!-- Plantilla de casilla de jugador -->
   <template id="playerCardTemplate">
@@ -114,14 +83,11 @@
         </section>
       </div>
 
-      <button type="button" class="card__delete hidden" title="Eliminar jugador">&times;</button>
     </article>
   </template>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
   <footer class="footer">
-    <p>Fotos de Wikimedia Commons con licencias libres; el autor y la licencia de cada una aparecen bajo la foto. Los jugadores que añadas se guardan en tu navegador.</p>
+    <p>Fotos de Wikimedia Commons con licencias libres; el autor y la licencia de cada una aparecen bajo la foto.</p>
   </footer>
 
   <!-- Visor de fotos en 4K -->

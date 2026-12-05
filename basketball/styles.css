@@ -101,9 +101,7 @@ body {
 }
 
 .toolbar__search,
-.toolbar__select,
-.form input,
-.form textarea {
+.toolbar__select {
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
@@ -117,9 +115,7 @@ body {
 }
 
 .toolbar__search:focus,
-.toolbar__select:focus,
-.form input:focus,
-.form textarea:focus {
+.toolbar__select:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
@@ -347,76 +343,10 @@ body {
   margin: 0;
 }
 
-.card__delete {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
-  font-size: 1.3rem;
-  cursor: pointer;
-}
-
-.card__delete:hover {
-  background: #c0392b;
-}
-
 .empty {
   text-align: center;
   color: var(--muted);
   padding: 3rem 0;
-}
-
-/* ---------- Formulario ---------- */
-.dialog {
-  margin: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
-  width: min(560px, 92vw);
-  box-shadow: var(--shadow);
-}
-
-.dialog::backdrop {
-  background: rgba(0, 0, 0, 0.65);
-}
-
-.form {
-  padding: 1.6rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.form label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-  flex: 1;
-}
-
-.form textarea {
-  resize: vertical;
-}
-
-.form__row {
-  display: flex;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-}
-
-.form__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.6rem;
-  margin-top: 0.4rem;
 }
 
 /* ---------- Visor de fotos en 4K ---------- */
@@ -493,34 +423,4 @@ body {
     min-width: 100px;
     padding: 0.7rem 1rem;
   }
-}
-
-/* ---------- Aviso de guardado ---------- */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 1.5rem;
-  transform: translate(-50%, 150%);
-  background: #1f7a4d;
-  color: #fff;
-  padding: 0.7rem 1.2rem;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  box-shadow: var(--shadow);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.25s, opacity 0.25s;
-  z-index: 100;
-  max-width: 90vw;
-  text-align: center;
-}
-
-.toast.is-visible {
-  transform: translate(-50%, 0);
-  opacity: 1;
-}
-
-.toast--error {
-  background: #b03a2e;
 }
