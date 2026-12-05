@@ -346,6 +346,42 @@ const PHOTOS = {
     source: "https://commons.wikimedia.org/wiki/File:Tim_Duncan.jpg",
     position: "50% 20%",
   },
+  "boston-celtics": {
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Boston_Celtics_NBA_Eastern_Conference_Finals_at_TD_Garden_Boston_Massachusetts.jpg/960px-Boston_Celtics_NBA_Eastern_Conference_Finals_at_TD_Garden_Boston_Massachusetts.jpg",
+    full: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Boston_Celtics_NBA_Eastern_Conference_Finals_at_TD_Garden_Boston_Massachusetts.jpg/1920px-Boston_Celtics_NBA_Eastern_Conference_Finals_at_TD_Garden_Boston_Massachusetts.jpg",
+    author: "EgorovaSvetlana",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Boston_Celtics_NBA_Eastern_Conference_Finals_at_TD_Garden_Boston_Massachusetts.jpg",
+    position: "50% 50%",
+  },
+  "los-angeles-lakers": {
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Staples_Center_Lakers.jpg/960px-Staples_Center_Lakers.jpg",
+    full: "https://upload.wikimedia.org/wikipedia/commons/4/47/Staples_Center_Lakers.jpg",
+    author: "Fred from Simi Valley, CA",
+    license: "CC BY-SA 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Staples_Center_Lakers.jpg",
+    position: "50% 50%",
+  },
+  "golden-state-warriors": {
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Chase_Center_-_Warriors.jpg/960px-Chase_Center_-_Warriors.jpg",
+    full: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Chase_Center_-_Warriors.jpg/1920px-Chase_Center_-_Warriors.jpg",
+    author: "Christopher Michel",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Chase_Center_-_Warriors.jpg",
+    position: "50% 50%",
+  },
+  "chicago-bulls": {
+    thumb: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Chicago_Bulls_and_Chicago_Blackhawks_Championship_Banners%2C_United_Center.jpg/960px-Chicago_Bulls_and_Chicago_Blackhawks_Championship_Banners%2C_United_Center.jpg",
+    full: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Chicago_Bulls_and_Chicago_Blackhawks_Championship_Banners%2C_United_Center.jpg/1920px-Chicago_Bulls_and_Chicago_Blackhawks_Championship_Banners%2C_United_Center.jpg",
+    author: "Marit & Toomas Hinnosaar",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Chicago_Bulls_and_Chicago_Blackhawks_Championship_Banners,_United_Center.jpg",
+    position: "50% 40%",
+  },
 };
 
 /* =========================================================
